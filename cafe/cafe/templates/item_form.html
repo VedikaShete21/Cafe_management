@@ -1,0 +1,82 @@
+{% extends 'cafe/base.html' %}
+
+{% block content %}
+
+<div class="card shadow p-4 mx-auto" style="max-width:600px;">
+
+    <h2 class="mb-4">
+        {% if item %}
+            Update Food Item
+        {% else %}
+            Add Food Item
+        {% endif %}
+    </h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Item Name</label>
+
+            <input type="text"
+                   name="item_name"
+                   class="form-control"
+                   value="{{ item.item_name|default:'' }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Price</label>
+
+            <input type="number"
+                   name="price"
+                   step="0.01"
+                   min="0"
+                   class="form-control"
+                   value="{{ item.price|default:'' }}"
+                   required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Food Type</label>
+
+            <select name="food_type" class="form-select" required>
+
+                <option value="">Select Type</option>
+
+                <option value="Veg"
+                    {% if item.food_type == 'Veg' %}selected{% endif %}>
+                    Veg
+                </option>
+
+                <option value="Non-Veg"
+                    {% if item.food_type == 'Non-Veg' %}selected{% endif %}>
+                    Non-Veg
+                </option>
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+
+            <textarea name="description"
+                      class="form-control"
+                      rows="4"
+                      required>{{ item.description|default:'' }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save
+        </button>
+
+        <a href="/" class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
